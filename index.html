@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<title>Zehraya surpriz</title>
+<style>
+*{box-sizing:border-box;}
+body{
+margin:0;
+font-family:Arial, sans-serif;
+background:black;
+color:white;
+overflow:hidden;
+}
+a {
+    text-decoration: none;
+}
+.screen{
+position:fixed;
+inset:0;
+display:flex;
+align-items:center;
+justify-content:center;
+flex-direction:column;
+transition:1s;
+}
+
+#loader{
+background:black;
+z-index:5;
+}
+
+#loader h1{
+font-size:50px;
+animation:pulse 1.5s infinite;
+}
+
+@keyframes pulse{
+0%{opacity:0.2;}
+50%{opacity:1;}
+100%{opacity:0.2;}
+}
+
+#intro{
+background:radial-gradient(circle,#111,#000);
+display:none;
+}
+
+#intro h1{font-size:60px;}
+#intro button{
+padding:15px 40px;
+border-radius:30px;
+border:none;
+font-size:22px;
+background:#ff2e63;
+color:white;
+cursor:pointer;
+}
+
+#main{
+display:none;
+background:linear-gradient(120deg,#0f0f0f,#1a1a1a);
+}
+
+.card{
+background:rgba(255,255,255,0.05);
+backdrop-filter:blur(10px);
+border-radius:25px;
+padding:40px;
+text-align:center;
+box-shadow:0 0 40px rgba(255,0,100,0.3);
+}
+
+.card h1{font-size:55px;}
+.card p{font-size:24px;}
+
+#controls button{
+margin:10px;
+padding:12px 30px;
+border-radius:20px;
+border:none;
+font-size:18px;
+cursor:pointer;
+}
+
+#musicBtn{background:#ff2e63;color:white;}
+#msgBtn{background:#6a0dad;color:white;}
+
+.heart, .star{
+position:absolute;
+pointer-events:none;
+}
+
+.heart{font-size:24px;animation:float 6s linear infinite;}
+.star{width:2px;height:2px;background:white;animation:star 4s linear infinite;}
+
+@keyframes float{from{transform:translateY(100vh);}to{transform:translateY(-10vh);}}
+@keyframes star{from{transform:translateY(100vh);}to{transform:translateY(-10vh);}}
+
+#popup{
+position:fixed;
+inset:0;
+background:rgba(0,0,0,0.8);
+display:none;
+align-items:center;
+justify-content:center;
+z-index:20;
+}
+
+#popupBox{
+background:#111;
+padding:40px;
+border-radius:25px;
+text-align:center;
+max-width:400px;
+}
+
+#popupBox button{
+margin-top:20px;
+padding:10px 25px;
+border:none;
+border-radius:20px;
+background:#ff2e63;
+color:white;
+cursor:pointer;
+}
+</style>
+</head>
+<body>
+
+<div id="loader" class="screen">
+<h1>Yüklənir...</h1>
+</div>
+
+<div id="intro" class="screen">
+<h1>Bu gün Zəhranın ad günüdüü🥳🥳🥳</h1>
+<button id="enterBtn">Bura bas</button>
+</div>
+
+<div id="main" class="screen">
+<div class="card">
+<h1>🎉 𝑍əℎ𝑟𝑎 🎉</h1>
+<p>Ad günün mübarək <a href="">❤️</a></p>
+<div id="controls">
+<button id="musicBtn">🎵 Mahnı</button>
+<button id="msgBtn">💌Təbrik</button>
+<a href="https://itszakooo.github.io/zehra1/"><button  id="customBtn">buna bas</button></a>
+</div>
+</div>
+</div>
+
+<div id="popup">
+<div id="popupBox">
+<h2>💖Özel təbrik</h2>
+<p>Zehra ad günün mübarəkkkk neçə gözəl illərə çıxasannnn o gün olsun tələbə olasan İnşalllahhhhh💗</p>
+<button onclick="closePopup()">Bağla</button>
+</div>
+</div>
+
+<audio id="music">
+<source src="mahni.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+let started=false;
+let musicStarted=false;
+
+setTimeout(()=>{
+document.getElementById('loader').style.display='none';
+document.getElementById('intro').style.display='flex';
+},2000);
+
+enterBtn.onclick=()=>{
+document.getElementById('intro').style.display='none';
+document.getElementById('main').style.display='flex';
+}
+
+musicBtn.onclick=()=>{
+if(musicStarted) return;
+musicStarted=true;
+document.getElementById('music').play();
+
+for(let i=0;i<60;i++){
+let h=document.createElement('div');
+h.className='heart';
+h.innerHTML='❤️';
+h.style.left=Math.random()*100+'vw';
+h.style.animationDuration=(3+Math.random()*4)+'s';
+document.body.appendChild(h);
+}
+
+for(let i=0;i<120;i++){
+let s=document.createElement('div');
+s.className='star';
+s.style.left=Math.random()*100+'vw';
+s.style.animationDuration=(2+Math.random()*3)+'s';
+document.body.appendChild(s);
+}
+}
+
+msgBtn.onclick=()=>{
+document.getElementById('popup').style.display='flex';
+}
+
+function closePopup(){
+document.getElementById('popup').style.display='none';
+}
+</script>
+
+</body>
+</html>
+
